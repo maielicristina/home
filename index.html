@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maieli StoryMaker Mobile - Vídeos Profissionais</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos personalizados e animações */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfdfd; 
+        }
+
+        h1, h2, h3.font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animação de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        /* Estilo para o acordeão do FAQ */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details .faq-arrow {
+            transition: transform 0.3s ease-in-out;
+        }
+        details[open] .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Linha do tempo para "Como Funciona" */
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem; 
+        }
+        .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 2px;
+            height: 100%;
+            background-color: #e5e7eb;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background-color: #ca8a04; /* gold */
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 0. Barra de Navegação (Fixa) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg transition-all duration-300">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-900 font-serif">Maieli StoryMaker</a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#servicos" class="text-gray-600 hover:text-gray-900 transition">Serviços</a>
+                <a href="#depoimentos" class="text-gray-600 hover:text-gray-900 transition">Depoimentos</a>
+                <a href="#sobre" class="text-gray-600 hover:text-gray-900 transition">Quem Sou</a>
+            </nav>
+            <a href="https://api.whatsapp.com/send?phone=5511993640424&text=Olá!+Gostaria+de+um+orçamento." target="_blank" class="hidden md:inline-block bg-gray-900 text-white font-semibold px-6 py-2 rounded-full hover:bg-gray-700 transition-transform transform hover:scale-105">
+                Quero um orçamento
+            </a>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg id="menu-open-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg id="menu-close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4">
+            <a href="#servicos" class="block py-2 text-gray-600 hover:text-gray-900">Serviços</a>
+            <a href="#depoimentos" class="block py-2 text-gray-600 hover:text-gray-900">Depoimentos</a>
+            <a href="#sobre" class="block py-2 text-gray-600 hover:text-gray-900">Quem Sou</a>
+            <a href="https://api.whatsapp.com/send?phone=5511993640424&text=Olá!+Gostaria+de+um+orçamento." target="_blank" class="mt-4 block text-center bg-gray-900 text-white font-semibold px-5 py-2 rounded-full hover:bg-gray-700">Quero um orçamento</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Seção Hero -->
+        <section class="pt-32 pb-20 md:pt-48 md:pb-32 bg-gray-50 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-center md:text-left">
+                        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                            Vídeos que conectam, engajam e vendem
+                        </h1>
+                        <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                            Transforme seu evento, produto ou serviço em um conteúdo visual impactante, com qualidade e criatividade.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 mb-6">
+                            <a href="https://api.whatsapp.com/send?phone=5511993640424&text=Olá!+Gostaria+de+um+orçamento." target="_blank" class="bg-amber-500 text-white font-bold px-8 py-3 rounded-full hover:bg-amber-600 transition-transform transform hover:scale-105 shadow-lg">
+                                Quero um orçamento
+                            </a>
+                            <a href="#servicos" class="bg-transparent text-gray-800 font-semibold px-8 py-3 rounded-full hover:bg-gray-100 transition-transform transform hover:scale-105 border border-gray-300">
+                                Conheça os serviços
+                            </a>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500">
+                            <i data-lucide="check-circle" class="inline-block w-4 h-4 text-amber-500 mr-1"></i>
+                            + de 100 projetos realizados com sucesso
+                        </p>
+                    </div>
+                    <div class="relative mx-auto max-w-sm w-full">
+                        <div class="absolute -top-8 -right-8 w-40 h-40 bg-amber-100 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-gray-200 rounded-full blur-2xl"></div>
+                        <div class="relative aspect-[9/16] w-full rounded-2xl shadow-2xl overflow-hidden z-10">
+                            <iframe class="absolute top-0 left-0 w-full h-full" src="https://player-vz-b290de31-679.tv.pandavideo.com.br/embed/?v=c55e39af-2661-4c1a-9d86-82c503ef412c&autoplay=true&muted=true&loop=true&controls=false" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO: Problemas -->
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900">Seu evento ou marca merece ser visto</h2>
+                    <p class="text-lg text-gray-600 mt-4">Você investe tempo e dinheiro, mas o resultado digital não aparece?</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 text-center">
+                        <i data-lucide="camera-off" class="w-10 h-10 mx-auto mb-4 text-amber-500"></i>
+                        <h3 class="font-semibold text-lg font-serif">Registros amadores</h3>
+                        <p class="text-sm text-gray-600">Conteúdo sem planejamento profissional que não reflete a qualidade do seu trabalho.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 text-center">
+                        <i data-lucide="thumbs-down" class="w-10 h-10 mx-auto mb-4 text-amber-500"></i>
+                        <h3 class="font-semibold text-lg font-serif">Baixo engajamento</h3>
+                        <p class="text-sm text-gray-600">Vídeos e fotos que não geram curtidas, comentários ou compartilhamentos.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 text-center">
+                        <i data-lucide="hourglass" class="w-10 h-10 mx-auto mb-4 text-amber-500"></i>
+                        <h3 class="font-semibold text-lg font-serif">Demora na entrega</h3>
+                        <p class="text-sm text-gray-600">Semanas de espera para receber o material, perdendo o timing das redes sociais.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 text-center">
+                        <i data-lucide="ghost" class="w-10 h-10 mx-auto mb-4 text-amber-500"></i>
+                        <h3 class="font-semibold text-lg font-serif">Stories sem vida</h3>
+                        <p class="text-sm text-gray-600">Cobertura de eventos que não capta a energia e os momentos importantes.</p>
+                    </div>
+                </div>
+                 <div class="text-center mt-12">
+                    <p class="text-xl font-bold text-gray-800 bg-amber-50 border-l-4 border-amber-500 p-4 inline-block rounded-r-lg">
+                        Solução: <span class="text-amber-600">Storymaker Mobile resolve tudo isso!</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Seção de Features -->
+        <section id="servicos" class="py-24 bg-gray-900 text-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold">Uma cobertura completa, pensada para o digital</h2>
+                    <p class="text-lg text-gray-300 mt-4 max-w-2xl mx-auto">Tudo o que você precisa para transformar seus projetos em conteúdo que emociona e converte</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-800 p-8 rounded-xl hover:bg-gray-700 transition-all duration-300">
+                        <h4 class="font-bold text-xl mb-2 text-amber-400 font-serif">Entrega rápida em até 48h</h4>
+                        <p class="text-gray-300">Vídeos editados e prontos para postar no seu feed.</p>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl hover:bg-gray-700 transition-all duration-300">
+                        <h4 class="font-bold text-xl mb-2 text-amber-400 font-serif">Vídeos que geram emoção</h4>
+                        <p class="text-gray-300">Conteúdo criado para conectar e engajar seu público.</p>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl hover:bg-gray-700 transition-all duration-300">
+                        <h4 class="font-bold text-xl mb-2 text-amber-400 font-serif">Qualidade profissional mobile</h4>
+                        <p class="text-gray-300">Captação 100% com celular, usando técnicas avançadas.</p>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl hover:bg-gray-700 transition-all duration-300">
+                        <h4 class="font-bold text-xl mb-2 text-amber-400 font-serif">Narrativas que convertem</h4>
+                        <p class="text-gray-300">Storytelling que transforma seguidores em clientes.</p>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl hover:bg-gray-700 transition-all duration-300">
+                        <h4 class="font-bold text-xl mb-2 text-amber-400 font-serif">Atendimento ABC e Grande SP</h4>
+                        <p class="text-gray-300">Cobertura presencial em toda região metropolitana.</p>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl hover:bg-gray-700 transition-all duration-300">
+                        <h4 class="font-bold text-xl mb-2 text-amber-400 font-serif">Otimizado para redes sociais</h4>
+                        <p class="text-gray-300">Vídeos estratégicos para Instagram, Youtube, LinkedIn e mais.</p>
+                    </div>
+                </div>
+                 <div class="text-center mt-16">
+                    <a href="https://api.whatsapp.com/send?phone=5511993640424&text=Olá!+Gostaria+de+um+orçamento." target="_blank" class="bg-amber-500 text-white font-bold px-10 py-4 rounded-full hover:bg-amber-600 transition-transform transform hover:scale-105 shadow-lg inline-block">
+                        Quero um orçamento
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO: Como Funciona -->
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900">Como o seu projeto ganha vida</h2>
+                </div>
+                <div class="max-w-2xl mx-auto">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">1</div>
+                        <h3 class="font-bold text-2xl mb-2 font-serif">Briefing personalizado</h3>
+                        <p class="text-gray-600">O primeiro passo é uma conversa para entender suas necessidades, o público e os objetivos específicos do seu projeto.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">2</div>
+                        <h3 class="font-bold text-2xl mb-2 font-serif">Captação profissional</h3>
+                        <p class="text-gray-600">Com o planejamento em mãos, realizo a filmagem com técnicas mobile avançadas, focando nos melhores ângulos e momentos.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">3</div>
+                        <h3 class="font-bold text-2xl mb-2 font-serif">Publicação em tempo real (opcional)</h3>
+                        <p class="text-gray-600">Para eventos, ofereço a postagem de stories instantaneamente, mantendo a sua audiência engajada durante o acontecimento.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">4</div>
+                        <h3 class="font-bold text-2xl mb-2 font-serif">Edição e entrega rápida</h3>
+                        <p class="text-gray-600">Você recebe os vídeos finalizados e editados em até 48h, prontos para impressionar nas redes sociais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- NOVA SEÇÃO: O que fazemos -->
+        <section class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900">Para todos os momentos da sua marca</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="p-8 rounded-lg">
+                        <i data-lucide="glass-water" class="w-12 h-12 mb-4 text-amber-500"></i>
+                        <h3 class="font-bold text-2xl mb-4 font-serif">Eventos sociais e corporativos</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0"></i>Casamentos, aniversários, formaturas</li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0"></i>Lançamentos, palestras, convenções</li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0"></i>Inaugurações, workshops, feiras</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 rounded-lg">
+                        <i data-lucide="instagram" class="w-12 h-12 mb-4 text-amber-500"></i>
+                        <h3 class="font-bold text-2xl mb-4 font-serif">Vídeos para redes sociais</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0"></i>Produtos e serviços</li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0"></i>Conteúdo educativo</li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0"></i>Depoimentos de clientes</li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0"></i>Bastidores do negócio</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 6. Seção Portfólio -->
+        <section id="portfolio" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900">Meu trabalho em ação</h2>
+                    <p class="text-lg text-gray-600 mt-4">Nada fala mais alto que os resultados. Confira alguns projetos.</p>
+                </div>
+                <div class="space-y-12">
+                    <!-- Video Horizontal -->
+                    <div class="relative aspect-video w-full max-w-4xl mx-auto rounded-2xl shadow-2xl overflow-hidden z-10">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://player-vz-b290de31-679.tv.pandavideo.com.br/embed/?v=807367ab-e089-46de-97dc-e1deaf110dea" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+                    <!-- Videos Verticais -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                        <div class="relative aspect-[9/16] w-full rounded-2xl shadow-2xl overflow-hidden z-10">
+                           <iframe class="absolute top-0 left-0 w-full h-full" src="https://player-vz-b290de31-679.tv.pandavideo.com.br/embed/?v=476973ac-d341-48fa-bd46-6330987c24e1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        </div>
+                        <div class="relative aspect-[9/16] w-full rounded-2xl shadow-2xl overflow-hidden z-10">
+                            <iframe class="absolute top-0 left-0 w-full h-full" src="https://player-vz-b290de31-679.tv.pandavideo.com.br/embed/?v=97c9f47f-5c85-46f1-9161-3a4eafbba052" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        </div>
+                        <div class="relative aspect-[9/16] w-full rounded-2xl shadow-2xl overflow-hidden z-10">
+                            <iframe class="absolute top-0 left-0 w-full h-full" src="https://player-vz-b290de31-679.tv.pandavideo.com.br/embed/?v=ca89149d-b0e0-47e8-9fc7-78bd62ca4edb" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        </div>
+                        <div class="relative aspect-[9/16] w-full rounded-2xl shadow-2xl overflow-hidden z-10">
+                            <iframe class="absolute top-0 left-0 w-full h-full" src="https://player-vz-b290de31-679.tv.pandavideo.com.br/embed/?v=4c9c38df-0cc6-4410-bdc0-fceed3b27a15" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+                 <div class="text-center mt-16">
+                    <a href="https://api.whatsapp.com/send?phone=5511993640424&text=Olá!+Gostaria+de+um+orçamento." target="_blank" class="bg-amber-500 text-white font-bold px-10 py-4 rounded-full hover:bg-amber-600 transition-transform transform hover:scale-105 shadow-lg inline-block">
+                        Quero um orçamento
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Seção de Depoimentos -->
+        <section id="depoimentos" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900">Resultados que falam por si</h2>
+                    <p class="text-lg text-gray-600 mt-4">Veja o que meus clientes estão dizendo.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-xl border border-gray-100">
+                        <p class="text-gray-700 text-lg font-serif italic mb-4">"Os vídeos da Maieli transformaram nossa presença digital. Em 3 meses, triplicamos os agendamentos pelo Instagram!"</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/50x50/e5e7eb/1f2937?text=AP" alt="Avatar Dra. Ana Paula" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-bold">Dra. Ana Paula</p>
+                                <p class="text-sm text-gray-500">Clínica Estética Renovar, São Paulo</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl border border-gray-100">
+                        <p class="text-gray-700 text-lg font-serif italic mb-4">"Finalmente encontrei alguém que entende de redes sociais para a área da saúde. Os vídeos converteram muito mais que nossas fotos."</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/50x50/e5e7eb/1f2937?text=FL" alt="Avatar Dra. Fernanda Lima" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-bold">Dra. Fernanda Lima</p>
+                                <p class="text-sm text-gray-500">Estética Facial Avançada, São Bernardo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 7. Sobre Maieli Cristina -->
+        <section id="sobre" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <img src="https://i.ibb.co/zht9NJ1n/Whats-App-Image-2025-08-01-at-18-48-28.jpg" alt="Retrato de Maieli Cristina" class="rounded-2xl shadow-xl w-full object-cover aspect-[4/5]">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-4 font-serif">Sobre Maieli Cristina</h2>
+                        <h3 class="text-2xl font-semibold text-amber-600 mb-4">Especialista em mobile storytelling</h3>
+                        <p class="text-gray-600 mb-6">Com 3 anos de experiência dedicados exclusivamente à captação e edição de vídeos para redes sociais, já transformei mais de 100 eventos em conteúdo de impacto. Especializada em mobile storytelling, domino as técnicas mais avançadas de produção audiovisual usando smartphones, criando narrativas que emocionam e geram resultados reais para marcas e pessoas.</p>
+                        <p class="mt-6 text-lg italic text-gray-800">"Minha missão é eternizar seus melhores momentos e transformar sua presença digital através de vídeos profissionais que realmente funcionam."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FAQ Section -->
+        <section class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900">Perguntas frequentes</h2>
+                    <p class="text-lg text-gray-600 mt-4">Tudo o que você precisa saber antes de me contratar.</p>
+                </div>
+                <div class="space-y-4">
+                    <details class="bg-white p-6 rounded-lg group border">
+                        <summary class="flex justify-between items-center font-semibold cursor-pointer text-lg">
+                            Como funciona a publicação em tempo real nos stories?
+                            <i data-lucide="chevron-down" class="faq-arrow"></i>
+                        </summary>
+                        <p class="mt-4 text-gray-600">Durante seu evento, capto os melhores momentos e posto imediatamente nos seus stories, mantendo sua audiência engajada. Além disto, depois realizo uma edição completa e te envio um novo vídeo (conforme o contratado).</p>
+                    </details>
+                    <details class="bg-white p-6 rounded-lg group border">
+                        <summary class="flex justify-between items-center font-semibold cursor-pointer text-lg">
+                            Quanto tempo demora para receber os vídeos editados?
+                            <i data-lucide="chevron-down" class="faq-arrow"></i>
+                        </summary>
+                        <p class="mt-4 text-gray-600">Em até 48 horas úteis após a captação (Podendo variar de acordo com o tamanho do projeto). Muito mais rápido que outros profissionais que demoram semanas.</p>
+                    </details>
+                    <details class="bg-white p-6 rounded-lg group border">
+                        <summary class="flex justify-between items-center font-semibold cursor-pointer text-lg">
+                           Que tipo de eventos você atende?
+                           <i data-lucide="chevron-down" class="faq-arrow"></i>
+                        </summary>
+                        <p class="mt-4 text-gray-600">Todos os tipos: casamentos, aniversários, formaturas, eventos corporativos, lançamentos de produtos, palestras, conteúdos para as redes sociais e qualquer ocasião que deseja registrar.</p>
+                    </details>
+                    <details class="bg-white p-6 rounded-lg group border">
+                        <summary class="flex justify-between items-center font-semibold cursor-pointer text-lg">
+                           Qual é a sua área de atendimento?
+                           <i data-lucide="chevron-down" class="faq-arrow"></i>
+                        </summary>
+                        <p class="mt-4 text-gray-600">Atendo toda região do ABC Paulista e Grande São Paulo com deslocamento incluído no serviço.</p>
+                    </details>
+                    <details class="bg-white p-6 rounded-lg group border">
+                        <summary class="flex justify-between items-center font-semibold cursor-pointer text-lg">
+                           Os vídeos são realmente feitos com celular?
+                           <i data-lucide="chevron-down" class="faq-arrow"></i>
+                        </summary>
+                        <p class="mt-4 text-gray-600">Sim, 100% mobile usando técnicas profissionais e equipamentos de apoio para garantir máxima qualidade de imagem e som.</p>
+                    </details>
+                    <details class="bg-white p-6 rounded-lg group border">
+                        <summary class="flex justify-between items-center font-semibold cursor-pointer text-lg">
+                           Posso escolher quais momentos quero que sejam filmados?
+                           <i data-lucide="chevron-down" class="faq-arrow"></i>
+                        </summary>
+                        <p class="mt-4 text-gray-600">Claro! Fazemos um briefing antes do evento para entender suas prioridades e momentos mais importantes.</p>
+                    </details>
+                    <details class="bg-white p-6 rounded-lg group border">
+                        <summary class="flex justify-between items-center font-semibold cursor-pointer text-lg">
+                           Qual o investimento para contratar o serviço?
+                           <i data-lucide="chevron-down" class="faq-arrow"></i>
+                        </summary>
+                        <p class="mt-4 text-gray-600">O valor varia conforme tipo de evento, duração e quantidade de conteúdo. Entre em contato para um orçamento personalizado.</p>
+                    </details>
+                    <details class="bg-white p-6 rounded-lg group border">
+                        <summary class="flex justify-between items-center font-semibold cursor-pointer text-lg">
+                           E se eu não gostar do resultado?
+                           <i data-lucide="chevron-down" class="faq-arrow"></i>
+                        </summary>
+                        <p class="mt-4 text-gray-600">Trabalho com revisões incluídas no serviço até você ficar 100% satisfeito com o resultado final.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Final CTA -->
+        <section id="cta-final" class="py-24 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Vamos transformar seu projeto em realidade?</h2>
+                    <p class="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">Fale comigo e receba um orçamento personalizado, sem compromisso. Estou pronta para criar vídeos incríveis para você.</p>
+                    <a href="https://api.whatsapp.com/send?phone=5511993640424&text=Olá!+Gostaria+de+um+orçamento." target="_blank" class="bg-amber-500 text-white font-bold px-10 py-4 rounded-full hover:bg-amber-600 transition-transform transform hover:scale-105 shadow-lg inline-block">
+                        Fale Comigo no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="bg-black text-white">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p class="text-gray-400">&copy; 2025 Maieli StoryMaker Mobile. Todos os direitos reservados.</p>
+            <div class="flex justify-center mt-4">
+                <a href="https://www.instagram.com/maieli.cristina" target="_blank" class="text-gray-400 hover:text-white transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons script -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+    
+    <script>
+        // Lógica para o menu mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOpenIcon = document.getElementById('menu-open-icon');
+        const menuCloseIcon = document.getElementById('menu-close-icon');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuOpenIcon.classList.toggle('hidden');
+            menuCloseIcon.classList.toggle('hidden');
+        });
+        
+        // Fechar menu mobile ao clicar em um link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpenIcon.classList.remove('hidden');
+                menuCloseIcon.classList.add('hidden');
+            });
+        });
+
+        // Animação de fade-in ao rolar
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-section');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Efeito de sombra na navbar ao rolar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
